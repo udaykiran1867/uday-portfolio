@@ -14,13 +14,13 @@ const firaCode = Fira_Code({
 });
 
 export const metadata: Metadata = {
-  title: 'Udaya Kiran | Software Engineer',
-  description: 'Software Engineer specializing in AI/ML, Full-Stack Development, and Security Systems. Building innovative solutions with React, Node.js, Python, and Machine Learning.',
-  keywords: ['Software Engineer', 'Full Stack Developer', 'Machine Learning', 'React', 'Node.js', 'Python', 'AI', 'Security'],
+  title: 'Udaya Kiran | AI Product & Full-Stack',
+  description: 'Computer Science student focused on AI product management, full-stack development, and applied machine learning projects.',
+  keywords: ['AI Product Management', 'Full Stack Developer', 'Machine Learning', 'React', 'Node.js', 'Python', 'AI', 'Data Science'],
   authors: [{ name: 'Udaya Kiran' }],
   openGraph: {
-    title: 'Udaya Kiran | Software Engineer',
-    description: 'Software Engineer specializing in AI/ML, Full-Stack Development, and Security Systems.',
+    title: 'Udaya Kiran | AI Product & Full-Stack',
+    description: 'Computer Science student focused on AI product management, full-stack development, and applied machine learning projects.',
     type: 'website',
   },
 }

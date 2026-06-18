@@ -4,44 +4,44 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.98 0 0);
+  --background: oklch(0.985 0 0);
   --foreground: oklch(0.15 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.15 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0 0);
-  --primary: oklch(0.55 0.2 200);
+  --primary: oklch(0.48 0.12 185);
   --primary-foreground: oklch(0.98 0 0);
   --secondary: oklch(0.95 0 0);
   --secondary-foreground: oklch(0.15 0 0);
   --muted: oklch(0.92 0 0);
   --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.55 0.2 200);
+  --accent: oklch(0.55 0.11 150);
   --accent-foreground: oklch(0.98 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.88 0 0);
   --input: oklch(0.88 0 0);
-  --ring: oklch(0.55 0.2 200);
-  --radius: 0.75rem;
+  --ring: oklch(0.48 0.12 185);
+  --radius: 0.5rem;
   --about-photo-url: url('/uday1.jpg');
 }
 
 .dark {
-  --background: oklch(0.12 0.01 250);
-  --foreground: oklch(0.92 0.01 250);
-  --card: oklch(0.15 0.01 250);
-  --card-foreground: oklch(0.92 0.01 250);
-  --popover: oklch(0.15 0.01 250);
-  --popover-foreground: oklch(0.92 0.01 250);
-  --primary: oklch(0.7 0.15 180);
-  --primary-foreground: oklch(0.12 0.01 250);
-  --secondary: oklch(0.22 0.01 250);
-  --secondary-foreground: oklch(0.92 0.01 250);
-  --muted: oklch(0.25 0.01 250);
-  --muted-foreground: oklch(0.6 0.02 250);
-  --accent: oklch(0.7 0.15 180);
-  --accent-foreground: oklch(0.12 0.01 250);
+  --background: oklch(0.13 0.006 255);
+  --foreground: oklch(0.93 0.006 255);
+  --card: oklch(0.165 0.007 255);
+  --card-foreground: oklch(0.93 0.006 255);
+  --popover: oklch(0.165 0.007 255);
+  --popover-foreground: oklch(0.93 0.006 255);
+  --primary: oklch(0.68 0.11 178);
+  --primary-foreground: oklch(0.12 0.006 255);
+  --secondary: oklch(0.24 0.007 255);
+  --secondary-foreground: oklch(0.93 0.006 255);
+  --muted: oklch(0.23 0.007 255);
+  --muted-foreground: oklch(0.68 0.012 255);
+  --accent: oklch(0.67 0.1 145);
+  --accent-foreground: oklch(0.12 0.006 255);
   --destructive: oklch(0.5 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.28 0.01 250);
@@ -109,40 +109,14 @@
 
 /* Glassmorphism utility */
 .glass {
-  background: oklch(from var(--card) l c h / 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: oklch(from var(--card) l c h / 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, oklch(0.7 0.15 180), oklch(0.65 0.18 220));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Animated gradient border */
-.gradient-border {
-  position: relative;
-}
-
-.gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, oklch(0.7 0.15 180), oklch(0.65 0.18 220), oklch(0.6 0.2 160));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-}
-
-/* Glow effect */
-.glow {
-  box-shadow: 0 0 40px oklch(from var(--primary) l c h / 0.3);
+  color: var(--foreground);
 }
 
 /* Skill bar animation */
@@ -199,20 +173,6 @@
   animation: float 3s ease-in-out infinite;
 }
 
-/* Pulse glow */
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 20px oklch(from var(--primary) l c h / 0.2);
-  }
-  50% {
-    box-shadow: 0 0 40px oklch(from var(--primary) l c h / 0.4);
-  }
-}
-
-.pulse-glow {
-  animation: pulseGlow 2s ease-in-out infinite;
-}
-
 /* About section profile image slot */
 .about-photo-shell {
   width: 100%;
@@ -222,15 +182,11 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1.1;
-  border-radius: 1.25rem;
+  border-radius: 0.5rem;
   overflow: hidden;
   border: 1px solid oklch(from var(--border) l c h / 0.8);
-  box-shadow: 0 20px 50px oklch(from var(--foreground) l c h / 0.08);
-  background: linear-gradient(
-    150deg,
-    oklch(from var(--primary) l c h / 0.14),
-    oklch(from var(--card) l c h / 0.95) 42%
-  );
+  box-shadow: none;
+  background: var(--card);
 }
 
 .about-photo-image {

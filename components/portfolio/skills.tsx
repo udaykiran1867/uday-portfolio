@@ -4,26 +4,26 @@ import { useEffect, useRef, useState } from 'react'
 
 const skillCategories = [
   {
+    title: 'Product Management',
+    skills: ['PRDs', 'User Flows', 'Feature Prioritization', 'Launch Metrics'],
+  },
+  {
     title: 'Programming Languages',
-    skills: ['JavaScript', 'Python', 'SQL', 'HTML/CSS'],
+    skills: ['Python', 'Java', 'JavaScript', 'SQL', 'HTML/CSS'],
   },
   {
-    title: 'Frontend Development',
-    skills: ['React.js', 'Next.js', 'Tailwind CSS', 'TypeScript'],
-  },
-  {
-    title: 'Backend & Database',
-    skills: ['Node.js', 'Express.js', 'MongoDB', 'RESTful APIs'],
+    title: 'Technical Execution',
+    skills: ['React.js', 'Next.js', 'Node.js', 'RESTful APIs', 'Redis', 'WebSockets'],
   },
   {
     title: 'AI & Machine Learning',
-    skills: ['Deep Learning', 'CNN', 'Data Cleaning', 'Data Visualization'],
+    skills: ['Deep Learning', 'CNN', 'Model Evaluation', 'RAG', 'Ollama', 'AutoGen'],
   },
 ]
 
 const tools = [
   'Git', 'VS Code', 'Flask', 'OpenCV', 'Mediapipe', 'JWT', 'AES-256', 'CRYSTALS-Kyber', 'Razorpay',
-  'NumPy', 'Pandas', 'Matplotlib'
+  'NumPy', 'Pandas', 'Matplotlib', 'MongoDB', 'FastAPI'
 ]
 
 export function Skills() {
@@ -48,32 +48,32 @@ export function Skills() {
   }, [])
 
   return (
-    <section id="skills" ref={sectionRef} className="py-24 md:py-32 bg-muted/30">
+    <section id="skills" ref={sectionRef} className="py-20 md:py-28">
       <div className="container mx-auto px-6 lg:px-12">
         <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
-          <div className="flex items-center gap-4 mb-12">
+          <div className="flex items-center gap-4 mb-10">
             <span className="text-primary font-mono text-sm"></span>
-            <h2 className="text-3xl md:text-4xl font-bold">Skills & Technologies</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">Product Skills & Technical Fluency</h2>
             <div className="flex-1 h-px bg-border max-w-xs" />
           </div>
 
           {/* Skills Grid */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div className="grid md:grid-cols-2 gap-5 mb-12">
             {skillCategories.map((category, categoryIndex) => (
               <div
                 key={category.title}
-                className={`p-6 rounded-xl bg-card border border-border/50 transition-all duration-500 ${
+                className={`p-5 rounded-lg bg-card border border-border/60 transition-all duration-500 ${
                   isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                 }`}
                 style={{ transitionDelay: `${categoryIndex * 100}ms` }}
               >
-                <h3 className="text-lg font-semibold mb-6 text-primary">{category.title}</h3>
+                <h3 className="text-base font-semibold mb-5 text-primary">{category.title}</h3>
                 <div className="flex flex-wrap gap-3">
                   {category.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-4 py-2 text-sm font-medium rounded-lg bg-muted/60 border border-border/50 text-foreground"
+                      className="px-3 py-1.5 text-sm font-medium rounded-md bg-muted/60 border border-border/50 text-foreground"
                     >
                       {skill}
                     </span>
@@ -85,13 +85,13 @@ export function Skills() {
 
           {/* Tools & Technologies */}
           <div className={`transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <h3 className="text-lg font-semibold mb-6 text-center">Tools & Technologies</h3>
+            <h3 className="text-base font-semibold mb-5 text-center">Tools & Technologies</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {tools.map((tool, index) => (
                 <span
                   key={tool}
-                  className="px-4 py-2 text-sm font-medium rounded-lg bg-card border border-border/50 
-                    text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300"
+                  className="px-3 py-1.5 text-sm font-medium rounded-md bg-card border border-border/60 
+                    text-muted-foreground transition-colors"
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
                   {tool}
@@ -101,14 +101,14 @@ export function Skills() {
           </div>
 
           {/* Soft Skills */}
-          <div className={`mt-12 text-center transition-all duration-700 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <h3 className="text-lg font-semibold mb-6">Soft Skills</h3>
+          <div className={`mt-10 text-center transition-all duration-700 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <h3 className="text-base font-semibold mb-5">Working Style</h3>
             <div className="flex flex-wrap justify-center gap-4">
-              {['Communication', 'Leadership', 'Problem-Solving', 'Teamwork', 'Agile'].map((skill) => (
+              {['Ownership', 'First-Principles Thinking', 'Customer Empathy', 'Communication', 'Fast Learning'].map((skill) => (
                 <span
                   key={skill}
-                  className="px-5 py-2 text-sm font-medium rounded-full bg-primary/10 text-primary 
-                    border border-primary/20 hover:bg-primary/20 transition-all duration-300"
+                  className="px-4 py-1.5 text-sm font-medium rounded-md bg-primary/10 text-primary 
+                    border border-primary/20 transition-colors"
                 >
                   {skill}
                 </span>

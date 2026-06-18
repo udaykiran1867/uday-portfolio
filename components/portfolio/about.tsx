@@ -2,28 +2,28 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
-import { Code2, Brain, Shield, Rocket } from 'lucide-react'
+import { Brain, LineChart, PenLine, Rocket } from 'lucide-react'
 
 const highlights = [
   {
-    icon: Code2,
-    title: 'Full-Stack Development',
-    description: 'Building scalable web applications with React, Node.js, and modern frameworks.',
+    icon: PenLine,
+    title: 'Product Requirements',
+    description: 'Converting project goals into clear flows, scope, and implementation tasks.',
   },
   {
     icon: Brain,
-    title: 'AI & Machine Learning',
-    description: 'Creating intelligent systems with deep learning, CNNs, and language models.',
+    title: 'AI Systems',
+    description: 'Working with model outputs, data quality, and practical AI workflow constraints.',
   },
   {
-    icon: Shield,
-    title: 'Security-First Approach',
-    description: 'Implementing quantum-secure encryption and zero-trust architectures.',
+    icon: LineChart,
+    title: 'Data Analysis',
+    description: 'Using cleaning, EDA, and visualization to understand results and improve project decisions.',
   },
   {
     icon: Rocket,
-    title: 'Innovation Driven',
-    description: 'Award-winning projects solving real-world problems with cutting-edge technology.',
+    title: 'Execution',
+    description: 'Taking assigned product areas from problem definition to working demos and documentation.',
   },
 ]
 
@@ -49,36 +49,32 @@ export function About() {
   }, [])
 
   return (
-    <section id="about" ref={sectionRef} className="py-24 md:py-32 relative">
+    <section id="about" ref={sectionRef} className="py-20 md:py-28 relative">
       <div className="container mx-auto px-6 lg:px-12">
         <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
           <div className="flex items-center gap-4 mb-12">
             <span className="text-primary font-mono text-sm"></span>
-            <h2 className="text-3xl md:text-4xl font-bold">About Me</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">About</h2>
             <div className="flex-1 h-px bg-border max-w-xs" />
           </div>
 
           <div className="grid lg:grid-cols-[1.3fr_0.7fr] gap-12 lg:gap-16 items-start">
             {/* About Text */}
-            <div className="space-y-6">
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                I&apos;m a passionate <span className="text-foreground font-medium">Computer Science Engineer</span> specializing 
-                in Data Science at Sahyadri College of Engineering and Management. With a strong foundation in 
-                software development and a deep interest in emerging technologies, I focus on building 
-                solutions that make a real impact.
+            <div className="space-y-5">
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                I&apos;m a <span className="text-foreground font-medium">Computer Science Engineering student specializing in Data Science </span> 
+                 at Sahyadri College of Engineering and Management. My work has been mainly around AI-enabled web products,
+                full-stack systems, and applied machine learning projects.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                My work spans from developing <span className="text-primary">quantum-secure authentication systems</span> for 
-                defense and banking sectors to creating <span className="text-primary">accessible technology solutions</span> for 
-                underserved communities. I believe in writing clean, efficient code and following best practices 
-                in software engineering.
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                I&apos;ve built an AI MCQ generation tool, a stock management system, voice authentication workflows,
+                an accessible banking assistant, and a cattle disease detection project. These projects helped me
+                develop a practical understanding of product requirements, user flows, APIs, and model evaluation.
               </p>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                When I&apos;m not coding, I&apos;m exploring the latest advancements in AI/ML, contributing to 
-                open-source projects, or working on innovative solutions for real-world challenges. 
-                I also apply data science workflows like data cleaning, exploratory analysis, and visualization
-                using NumPy, Pandas, and Matplotlib to make project outcomes more measurable and actionable.
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+                For product roles, I bring engineering fluency, structured thinking, and comfort working across
+                frontend, backend, and AI/data workflows.
               </p>
             </div>
 
@@ -89,7 +85,7 @@ export function About() {
             >
               <div className="about-photo-frame">
                 <Image
-                  src="/uk.jpeg"
+                  src="/uday_prof.png"
                   alt="Profile photo"
                   fill
                   sizes="(max-width: 1024px) 100vw, 32vw"
@@ -104,15 +100,14 @@ export function About() {
             {highlights.map((item, index) => (
               <div
                 key={item.title}
-                className={`group p-6 rounded-xl bg-card/50 border border-border/50 hover:border-primary/50 
-                  transition-all duration-500 hover:bg-card ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+                className={`p-5 rounded-lg bg-card border border-border/60 
+                  transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
                 style={{ transitionDelay: `${index * 100}ms` }}
               >
-                <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 
-                  group-hover:bg-primary/20 transition-colors duration-300">
+                <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center mb-4">
                   <item.icon className="w-6 h-6 text-primary" />
                 </div>
-                <h3 className="font-semibold mb-2 group-hover:text-primary transition-colors duration-300">
+                <h3 className="font-semibold mb-2">
                   {item.title}
                 </h3>
                 <p className="text-sm text-muted-foreground">

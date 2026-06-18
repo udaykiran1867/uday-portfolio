@@ -85,7 +85,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" ref={sectionRef} className="py-24 md:py-32">
+    <section id="contact" ref={sectionRef} className="py-20 md:py-28">
       <div className="container mx-auto px-6 lg:px-12">
         <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
@@ -95,9 +95,9 @@ export function Contact() {
             <div className="flex-1 h-px bg-border max-w-xs" />
           </div>
 
-          <p className="text-muted-foreground text-lg mb-12 max-w-2xl">
-            I&apos;m currently looking for new opportunities. Whether you have a question, 
-            want to collaborate on a project, or just want to say hi, feel free to reach out!
+          <p className="text-muted-foreground text-base md:text-lg mb-10 max-w-2xl">
+            I&apos;m open to AI product and full-stack roles where I can work closely with users,
+            engineering teams, and product requirements.
           </p>
 
           <div className="grid lg:grid-cols-2 gap-12">
@@ -172,7 +172,7 @@ export function Contact() {
                   size="lg"
                   disabled={isSubmitting}
                   className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 
-                    transition-all duration-300 hover:scale-105 disabled:hover:scale-100"
+                    transition-colors"
                 >
                   {isSubmitting ? (
                     <span className="flex items-center gap-2">
@@ -208,19 +208,18 @@ export function Contact() {
                     href={item.href}
                     target={item.href.startsWith('http') ? '_blank' : undefined}
                     rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    className={`flex items-center gap-4 p-4 rounded-xl bg-card border border-border/50 
-                      hover:border-primary/50 transition-all duration-300 group ${
+                  className={`flex items-center gap-4 p-4 rounded-lg bg-card border border-border/60 
+                      transition-colors group ${
                         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                       }`}
                     style={{ transitionDelay: `${(index + 4) * 100}ms` }}
                   >
-                    <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center 
-                      group-hover:bg-primary/20 transition-colors duration-300">
+                    <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
                       <item.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
                       <p className="text-sm text-muted-foreground">{item.label}</p>
-                      <p className="font-medium group-hover:text-primary transition-colors duration-300">
+                      <p className="font-medium group-hover:text-primary transition-colors">
                         {item.value}
                       </p>
                     </div>
@@ -228,8 +227,8 @@ export function Contact() {
                 ))}
 
                 {/* Location */}
-                <div className="flex items-center gap-4 p-4 rounded-xl bg-card border border-border/50">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+                <div className="flex items-center gap-4 p-4 rounded-lg bg-card border border-border/60">
+                  <div className="w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
@@ -239,23 +238,7 @@ export function Contact() {
                 </div>
               </div>
 
-              {/* CTA */}
-              <div className="mt-8 p-6 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 border border-primary/20">
-                <h3 className="text-lg font-semibold mb-2">Open to Opportunities</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  I&apos;m actively seeking software engineering roles where I can contribute 
-                  my skills in AI/ML and full-stack development.
-                </p>
-                <a
-                  href="mailto:udaykiran1867@gmail.com"
-                  className="inline-flex items-center gap-2 text-primary hover:underline text-sm font-medium"
-                >
-                  Let&apos;s connect
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                  </svg>
-                </a>
-              </div>
+              
             </div>
           </div>
         </div>

@@ -8,7 +8,7 @@ const education = [
     degree: 'Bachelor of Engineering',
     field: 'Computer Science and Engineering (Data Science)',
     institution: 'Sahyadri College of Engineering and Management',
-    period: '2022 – Expected March 2026',
+    period: '2022 - Expected August 2026',
     grade: 'CGPA: 9.13',
     icon: GraduationCap,
   },
@@ -16,7 +16,7 @@ const education = [
     degree: 'Pre-University (PCMB)',
     field: 'Physics, Chemistry, Mathematics, Biology',
     institution: 'Sri Venkateswara PU College',
-    period: '2020 – 2022',
+    period: '2020 - 2022',
     grade: 'Percentage: 85.6%',
     icon: BookOpen,
   },
@@ -64,7 +64,7 @@ export function Education() {
   }, [])
 
   return (
-    <section id="education" ref={sectionRef} className="py-24 md:py-32 bg-muted/30">
+    <section id="education" ref={sectionRef} className="py-20 md:py-28 bg-muted/25">
       <div className="container mx-auto px-6 lg:px-12">
         <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           {/* Section Header */}
@@ -98,7 +98,7 @@ export function Education() {
                       <div className="w-2 h-2 rounded-full bg-primary" />
                     </div>
 
-                    <div className="p-6 rounded-xl bg-card border border-border/50 hover:border-primary/50 transition-all duration-300">
+                    <div className="p-5 rounded-lg bg-card border border-border/60 transition-colors">
                       <div className="flex flex-wrap items-center gap-3 mb-3">
                         <span className="text-primary font-mono text-sm">{item.period}</span>
                         <span className="px-3 py-1 text-xs font-medium rounded-full bg-primary/10 text-primary">
@@ -125,19 +125,18 @@ export function Education() {
                 {achievements.map((item, index) => (
                   <div
                     key={item.title}
-                    className={`p-6 rounded-xl bg-card border border-border/50 hover:border-primary/50 
+                    className={`p-5 rounded-lg bg-card border border-border/60 
                       transition-all duration-500 group ${
                         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
                       }`}
                     style={{ transitionDelay: `${(index + 2) * 150}ms` }}
                   >
                     <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center 
-                        group-hover:bg-primary/20 transition-colors duration-300">
+                      <div className="flex-shrink-0 w-10 h-10 rounded-md bg-primary/10 flex items-center justify-center">
                         <item.icon className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <h4 className="font-semibold mb-1 group-hover:text-primary transition-colors duration-300">
+                        <h4 className="font-semibold mb-1">
                           {item.title}
                         </h4>
                         <p className="text-sm text-muted-foreground">{item.description}</p>
@@ -158,8 +157,8 @@ export function Education() {
                 {certifications.map((cert) => (
                   <div
                     key={cert}
-                    className="px-4 py-3 rounded-lg bg-card border border-border/50 text-sm 
-                      text-muted-foreground hover:text-foreground hover:border-primary/50 transition-all duration-300"
+                    className="px-4 py-3 rounded-lg bg-card border border-border/60 text-sm 
+                      text-muted-foreground transition-colors"
                   >
                     {cert}
                   </div>
@@ -172,3 +171,4 @@ export function Education() {
     </section>
   )
 }
+
